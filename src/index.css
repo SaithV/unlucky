@@ -1,0 +1,72 @@
+/* 1. Importamos las fuentes de Google */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+
+/* 2. DIRECTIVAS ESTÁNDAR DE TAILWIND v3 (Esto es lo que arregla el diseño) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. Tus variables y estilos personalizados */
+:root {
+  --bg: #0c0c0c;
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --neon: #ff0055;
+
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-title: 'Oswald', ui-sans-serif, system-ui;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--fg);
+  background-color: var(--bg); /* Forzamos el color de fondo aquí también */
+}
+
+/* Textura de ruido/canvas (sutil) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 0, 85, 0.14), transparent 40%),
+    radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.06), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  mix-blend-mode: screen;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(255, 0, 85, 0.35);
+}
+
+/* Clases de utilidad personalizadas */
+.title-font {
+  font-family: var(--font-title);
+  letter-spacing: 0.06em;
+}
+
+.neon-glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 0, 85, 0.18),
+    0 0 28px rgba(255, 0, 85, 0.22);
+}
